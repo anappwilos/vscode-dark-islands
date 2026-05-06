@@ -38,6 +38,11 @@
     "subframe7536.custom-ui-style",
     "l-igh-t.vscode-theme-seti-folder"
   ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:islandsDark.applyTheme"
+  ],
   "contributes": {
     "themes": [
       {
@@ -46,6 +51,23 @@
         "path": "./themes/islands-dark.json"
       }
     ],
+    "commands": [
+      {
+        "command": "islandsDark.applyTheme",
+        "title": "Islands Dark: Apply Theme",
+        "category": "Islands Dark"
+      }
+    ],
+    "configuration": {
+      "title": "Islands Dark",
+      "properties": {
+        "islandsDark.applyThemeOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically apply the Islands Dark color theme the first time the extension activates."
+        }
+      }
+    },
     "configurationDefaults": {
       "workbench.colorTheme": "Islands Dark",
       "editor.fontFamily": "IBM Plex Mono",
