@@ -53,6 +53,17 @@ After installing, reload VS Code and run **Custom UI Style: Enable** from the Co
 
 For maintainers, `npm run validate` checks that the extension manifest points to the required theme and Custom UI Style defaults before packaging.
 
+### Run and Debug in VS Code
+
+This repo includes a launch configuration for local extension development:
+
+1. Open this repository in VS Code.
+2. Open **Run and Debug** (`Ctrl+Shift+D` / `Cmd+Shift+D`).
+3. Select **Run Islands Dark Extension**.
+4. Press **F5**.
+
+VS Code will run `npm: validate` first, then open an **Extension Development Host** with this repo loaded through `--extensionDevelopmentPath`. In the development host, choose **Preferences: Color Theme** > **Islands Dark** if it is not selected automatically. For the full floating glass UI, install/enable **Custom UI Style** in the development host and run **Custom UI Style: Enable**.
+
 ### One-Liner Install (Recommended for full setup)
 
 The fastest way to install:
