@@ -38,12 +38,29 @@
     "subframe7536.custom-ui-style",
     "l-igh-t.vscode-theme-seti-folder"
   ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:islandsDark.applyTheme",
+    "onCommand:islandsDark.restorePreviousTheme"
+  ],
   "contributes": {
     "themes": [
       {
         "label": "Islands Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/islands-dark.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "islandsDark.applyTheme",
+        "title": "Islands Dark: Apply Theme",
+        "category": "Islands Dark"
+      },
+      {
+        "command": "islandsDark.restorePreviousTheme",
+        "title": "Islands Dark: Restore Previous Theme",
+        "category": "Islands Dark"
       }
     ],
     "configurationDefaults": {
