@@ -55,14 +55,16 @@ For maintainers, `npm run validate` checks that the extension manifest points to
 
 ### Run and Debug in VS Code
 
-This repo includes a launch configuration for local extension development:
+This repo includes a launch configuration for local extension development without requiring any script or installed extensions:
 
 1. Open this repository in VS Code.
 2. Open **Run and Debug** (`Ctrl+Shift+D` / `Cmd+Shift+D`).
-3. Select **Run Islands Dark Extension**.
+3. Select **Run Islands Dark Extension (Clean Host)**.
 4. Press **F5**.
 
-VS Code will run `npm: validate` first, then open an **Extension Development Host** with this repo loaded through `--extensionDevelopmentPath`. In the development host, choose **Preferences: Color Theme** > **Islands Dark** if it is not selected automatically. For the full floating glass UI, install/enable **Custom UI Style** in the development host and run **Custom UI Style: Enable**.
+VS Code opens a clean **Extension Development Host** with this repo loaded through `--extensionDevelopmentPath`, isolated user data from `.vscode/debug-user-data`, an isolated empty extension directory from `.vscode/debug-extensions`, and `--disable-extensions` so your regular extensions do not affect the debug session. The debug profile already sets `workbench.colorTheme` to **Islands Dark**, so the color theme is applied automatically when the host starts.
+
+> **Note:** The clean debug host intentionally disables other extensions. That means it is ideal for testing the packaged color theme itself. The glass/floating CSS still requires the separate **Custom UI Style** extension when you want to test the full customized UI.
 
 ### One-Liner Install (Recommended for full setup)
 

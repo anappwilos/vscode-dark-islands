@@ -2,12 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run Islands Dark Extension",
+      "name": "Run Islands Dark Extension (Clean Host)",
       "type": "extensionHost",
       "request": "launch",
-      "preLaunchTask": "npm: validate",
       "args": [
-        "--extensionDevelopmentPath=${workspaceFolder}"
+        "--extensionDevelopmentPath=${workspaceFolder}",
+        "--user-data-dir=${workspaceFolder}/.vscode/debug-user-data",
+        "--extensions-dir=${workspaceFolder}/.vscode/debug-extensions",
+        "--disable-extensions"
       ]
     }
   ]
