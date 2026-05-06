@@ -40,6 +40,7 @@
   ],
   "main": "./extension.js",
   "activationEvents": [
+    "onStartupFinished",
     "onCommand:islandsDark.applyTheme",
     "onCommand:islandsDark.restorePreviousTheme"
   ],
@@ -63,6 +64,16 @@
         "category": "Islands Dark"
       }
     ],
+    "configuration": {
+      "title": "Islands Dark",
+      "properties": {
+        "islandsDark.autoApplyTheme": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically apply the Islands Dark color theme once when the extension activates. The previous theme is saved so it can be restored with the Islands Dark: Restore Previous Theme command."
+        }
+      }
+    },
     "configurationDefaults": {
       "workbench.colorTheme": "Islands Dark",
       "editor.fontFamily": "IBM Plex Mono",

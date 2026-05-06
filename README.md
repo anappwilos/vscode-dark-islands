@@ -51,7 +51,7 @@ The extension contributes:
 3. Install the extension.
 4. Reload VS Code if prompted.
 
-The extension applies the **Islands Dark** color theme through VS Code `configurationDefaults`, not by overwriting your user `settings.json`. That makes the default non-destructive: if you uninstall the extension, VS Code removes the contributed defaults automatically. If you already have a color theme configured, select **Preferences: Color Theme** > **Islands Dark** manually.
+On first activation, the extension applies the **Islands Dark** color theme and saves your previous theme so it can be restored. Run **Islands Dark: Restore Previous Theme** before uninstalling if you want to revert that explicit VS Code setting. You can disable first-run application with `islandsDark.autoApplyTheme: false`; the remaining theme/UI defaults are contributed through reversible VS Code `configurationDefaults` that disappear when the extension is uninstalled.
 
 ### Apply from the Command Palette
 
@@ -60,7 +60,7 @@ You can also apply the theme explicitly from VS Code commands:
 1. Open the **Command Palette** (`Ctrl+Shift+P` / `Cmd+Shift+P`).
 2. Run **Islands Dark: Apply Theme**.
 
-This explicit command writes `workbench.colorTheme` to your user settings, because that is how VS Code persists a selected color theme. Before uninstalling, run **Islands Dark: Restore Previous Theme** to revert to the theme that was active before the command changed it. The extension still does not modify your settings automatically during installation or startup.
+This command writes `workbench.colorTheme` to your user settings, because that is how VS Code persists a selected color theme. It stores the previous theme before changing it, so **Islands Dark: Restore Previous Theme** can revert the change.
 
 ### Install from a VSIX
 
@@ -173,7 +173,7 @@ If you previously used the **Custom CSS and JS Loader** extension (`be5invis.vsc
 
 Uninstall Islands Dark through VS Code; no uninstall script is required:
 
-1. If you used **Islands Dark: Apply Theme**, first run **Islands Dark: Restore Previous Theme** from the Command Palette to revert the explicit user setting written by that command.
+1. If Islands Dark was auto-applied or you used **Islands Dark: Apply Theme**, first run **Islands Dark: Restore Previous Theme** from the Command Palette to revert the user setting written by the extension.
 2. Open **Extensions** (`Ctrl+Shift+X` / `Cmd+Shift+X`).
 3. Search for **Islands Dark** in your installed extensions.
 4. Select **Uninstall**.
