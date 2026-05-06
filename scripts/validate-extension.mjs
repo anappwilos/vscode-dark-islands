@@ -16,10 +16,6 @@ if (manifest.icon) {
   requireFile(manifest.icon, 'extension icon');
 }
 
-if (manifest.main) {
-  requireFile(manifest.main.replace(/^\.\//, ''), 'extension entrypoint');
-}
-
 for (const theme of manifest.contributes?.themes ?? []) {
   requireFile(theme.path.replace(/^\.\//, ''), `theme '${theme.label}'`);
 }

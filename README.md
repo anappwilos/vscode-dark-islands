@@ -43,7 +43,6 @@ The extension contributes:
 - Default editor/UI preferences
 - The Custom UI Style stylesheet as extension defaults
 - Companion extension recommendations through the extension pack
-- A tiny activation entrypoint that applies **Islands Dark** on first launch
 
 ### Install from VS Code
 
@@ -52,7 +51,7 @@ The extension contributes:
 3. Install the extension.
 4. Reload VS Code if prompted.
 
-The extension applies the **Islands Dark** color theme automatically the first time it activates. If you disable that behavior, run **Islands Dark: Apply Theme** from the Command Palette or select **Preferences: Color Theme** > **Islands Dark**.
+The extension applies the **Islands Dark** color theme through VS Code `configurationDefaults`, not by overwriting your user `settings.json`. That makes the default non-destructive: if you uninstall the extension, VS Code removes the contributed defaults automatically. If you already have a color theme configured, select **Preferences: Color Theme** > **Islands Dark** manually.
 
 ### Install from a VSIX
 
@@ -65,7 +64,7 @@ If you have a packaged `.vsix` file, install it through the VS Code UI:
 
 ### Full glass UI
 
-The color theme works by itself. The floating glass panels, rounded workbench surfaces, and animation CSS require the companion **Custom UI Style** extension because VS Code does not allow color themes to modify workbench CSS directly. Islands Dark ships the `custom-ui-style.stylesheet` defaults, so once the companion extension is installed/enabled it can read the provided stylesheet without copying settings manually.
+The color theme works by itself. The floating glass panels, rounded workbench surfaces, and animation CSS require the companion **Custom UI Style** extension because VS Code does not allow color themes to modify workbench CSS directly. Islands Dark ships the `custom-ui-style.stylesheet` through reversible VS Code `configurationDefaults`, so once the companion extension is installed/enabled it can read the provided stylesheet without copying settings manually. Uninstalling Islands Dark removes those contributed defaults.
 
 ### Run and Debug in VS Code
 
