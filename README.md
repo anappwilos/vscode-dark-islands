@@ -35,9 +35,25 @@ A dark color theme for Visual Studio Code inspired by the easemate IDE. Features
 
 ## Installation
 
-This theme has two parts: a **color theme** and **CSS customizations** that create the floating glass panel look.
+This repo can be installed as a normal **VS Code extension**. The extension contributes the Islands Dark color theme, default editor/UI preferences, the Custom UI Style stylesheet, and an extension pack that installs the companion Custom UI Style and Seti Folder extensions.
 
-### One-Liner Install (Recommended)
+This theme has two parts: a **color theme** and **CSS customizations** that create the floating glass panel look. The packaged extension provides both as defaults; enable **Custom UI Style** after installation to apply the CSS customizations.
+
+### VSIX Extension Install
+
+To build and install the extension locally:
+
+```bash
+npm install
+npm run package
+code --install-extension islands-dark-0.0.3.vsix
+```
+
+After installing, reload VS Code and run **Custom UI Style: Enable** from the Command Palette if the floating glass UI has not been applied yet.
+
+For maintainers, `npm run validate` checks that the extension manifest points to the required theme and Custom UI Style defaults before packaging.
+
+### One-Liner Install (Recommended for full setup)
 
 The fastest way to install:
 
@@ -123,16 +139,16 @@ Clone this repo and copy the extension files:
 ```bash
 git clone https://github.com/bwya77/vscode-dark-islands.git islands-dark
 cd islands-dark
-mkdir -p ~/.vscode/extensions/bwya77.islands-dark-1.0.0
-cp package.json ~/.vscode/extensions/bwya77.islands-dark-1.0.0/
-cp -r themes ~/.vscode/extensions/bwya77.islands-dark-1.0.0/
+mkdir -p ~/.vscode/extensions/bwya77.islands-dark-0.0.3
+cp package.json ~/.vscode/extensions/bwya77.islands-dark-0.0.3/
+cp -r themes ~/.vscode/extensions/bwya77.islands-dark-0.0.3/
 ```
 
 On Windows (PowerShell):
 ```powershell
 git clone https://github.com/bwya77/vscode-dark-islands.git islands-dark
 cd islands-dark
-$ext = "$env:USERPROFILE\.vscode\extensions\bwya77.islands-dark-1.0.0"
+$ext = "$env:USERPROFILE\.vscode\extensions\bwya77.islands-dark-0.0.3"
 New-Item -ItemType Directory -Path $ext -Force
 Copy-Item package.json $ext\
 Copy-Item themes $ext\themes -Recurse
