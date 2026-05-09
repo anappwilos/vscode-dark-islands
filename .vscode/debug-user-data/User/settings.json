@@ -1,0 +1,10 @@
+{
+  "workbench.colorTheme": "Islands Dark",
+  "workbench.iconTheme": "vs-seti",
+  "editor.fontFamily": "IBM Plex Mono",
+  "terminal.integrated.fontFamily": "FiraCode Nerd Font Mono",
+  "editor.lineHeight": 1.8,
+  "workbench.tree.indent": 16,
+  "workbench.tree.renderIndentGuides": "always",
+  "editor.minimap.showSlider": "always"
+}

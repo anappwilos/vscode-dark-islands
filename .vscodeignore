@@ -6,3 +6,11 @@ node_modules
 !README.md
 .gitignore
 .vscodeignore
+# Development and legacy installer scripts are not needed in the VSIX runtime package.
+scripts/
+bootstrap.*
+install*
+uninstall*
+merge-settings.ps1
+flake.*
+issues/

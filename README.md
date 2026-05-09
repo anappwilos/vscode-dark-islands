@@ -35,157 +35,58 @@ A dark color theme for Visual Studio Code inspired by the easemate IDE. Features
 
 ## Installation
 
-This theme has two parts: a **color theme** and **CSS customizations** that create the floating glass panel look.
+Install Islands Dark like a normal **VS Code extension**. No bootstrap, shell, PowerShell, or settings-copy scripts are required.
 
-### One-Liner Install (Recommended)
+The extension contributes:
 
-The fastest way to install:
+- The **Islands Dark** color theme
+- Default editor/UI preferences
+- The Custom UI Style stylesheet as extension defaults
+- Companion extension recommendations through the extension pack
 
-#### macOS/Linux
+### Install from VS Code
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/bwya77/vscode-dark-islands/main/bootstrap.sh | bash
-```
+1. Open **Extensions** in VS Code (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+2. Search for **Islands Dark**.
+3. Install the extension.
+4. Reload VS Code if prompted.
 
-#### Windows
+On first activation, the extension applies the **Islands Dark** color theme and saves your previous theme so it can be restored. Run **Islands Dark: Restore Previous Theme** before uninstalling if you want to revert that explicit VS Code setting. You can disable first-run application with `islandsDark.autoApplyTheme: false`; the remaining theme/UI defaults are contributed through reversible VS Code `configurationDefaults` that disappear when the extension is uninstalled.
 
-```powershell
-irm https://raw.githubusercontent.com/bwya77/vscode-dark-islands/main/bootstrap.ps1 | iex
-```
+### Apply from the Command Palette
 
-### Manual Clone Install
+You can also apply the theme explicitly from VS Code commands:
 
-If you prefer to clone first:
+1. Open the **Command Palette** (`Ctrl+Shift+P` / `Cmd+Shift+P`).
+2. Run **Islands Dark: Apply Theme**.
 
-#### macOS/Linux
+This command writes `workbench.colorTheme` to your user settings, because that is how VS Code persists a selected color theme. It stores the previous theme before changing it, so **Islands Dark: Restore Previous Theme** can revert the change.
 
-```bash
-git clone https://github.com/bwya77/vscode-dark-islands.git islands-dark
-cd islands-dark
-./install.sh
-```
+### Install from a VSIX
 
-#### Windows
+If you have a packaged `.vsix` file, install it through the VS Code UI:
 
-```powershell
-git clone https://github.com/bwya77/vscode-dark-islands.git islands-dark
-cd islands-dark
-.\install.ps1
-```
+1. Open **Extensions**.
+2. Select the `...` menu.
+3. Choose **Install from VSIX...**.
+4. Select the Islands Dark `.vsix` file.
 
-The scripts will automatically:
-- ✅ Install the Islands Dark theme extension
-- ✅ Install the Custom UI Style extension
-- ✅ Install Bear Sans UI fonts
-- ✅ Back up your existing settings and apply Islands Dark settings
-- ✅ Enable Custom UI Style and reload VS Code
+### Full glass UI
 
-> **Note:** IBM Plex Mono and FiraCode Nerd Font Mono must be installed separately (the script will remind you).
+The color theme works by itself. The floating glass panels, rounded workbench surfaces, and animation CSS require the companion **Custom UI Style** extension because VS Code does not allow color themes to modify workbench CSS directly. Islands Dark ships the `custom-ui-style.stylesheet` through reversible VS Code `configurationDefaults`, so once the companion extension is installed/enabled it can read the provided stylesheet without copying settings manually. Uninstalling Islands Dark removes those contributed defaults.
 
-### Nix Flake Install
+### Run and Debug in VS Code
 
-If you use Nix, you can run a pre-configured instance of VS Code (or VSCodium) with the theme, extensions, and fonts already bundled.
+This repo includes a launch configuration for local extension development without requiring any script or installed extensions:
 
-To run it directly without installing:
+1. Open this repository in VS Code.
+2. Open **Run and Debug** (`Ctrl+Shift+D` / `Cmd+Shift+D`).
+3. Select **Run Islands Dark Extension (Clean Host)**.
+4. Press **F5**.
 
-```bash
-# Run VS Code
-nix run github:bwya77/vscode-dark-islands#vscode
+VS Code opens a clean **Extension Development Host** with this repo loaded through `--extensionDevelopmentPath`, isolated user data from `.vscode/debug-user-data`, an isolated empty extension directory from `.vscode/debug-extensions`, and `--disable-extensions` so your regular extensions do not affect the debug session. The debug profile already sets `workbench.colorTheme` to **Islands Dark**, so the color theme is applied automatically when the host starts.
 
-# Or run VSCodium
-nix run github:bwya77/vscode-dark-islands#vscodium
-```
-
-To use it in your NixOS or Home Manager configuration, add it to your flake inputs:
-
-```nix
-{
-  inputs.islands-dark.url = "github:bwya77/vscode-dark-islands";
-
-  outputs = { self, nixpkgs, islands-dark, ... }: {
-    # Then you can add and use it:
-    # islands-dark.packages.${pkgs.stdenv.hostPlatform.system}.vscode
-    # islands-dark.packages.${pkgs.stdenv.hostPlatform.system}.vscodium
-  };
-}
-```
-
-> **Note:** The Nix flake automatically includes the **Custom UI Style** extension, **Seti Folder** icon theme, and all required fonts (**Bear Sans UI**, **IBM Plex Mono**, and **FiraCode Nerd Font**). It will also copy the recommended `settings.json` on the first run.
-
-### Manual Installation
-
-If you prefer to install manually, follow these steps:
-
-#### Step 1: Install the theme
-
-Clone this repo and copy the extension files:
-
-```bash
-git clone https://github.com/bwya77/vscode-dark-islands.git islands-dark
-cd islands-dark
-mkdir -p ~/.vscode/extensions/bwya77.islands-dark-1.0.0
-cp package.json ~/.vscode/extensions/bwya77.islands-dark-1.0.0/
-cp -r themes ~/.vscode/extensions/bwya77.islands-dark-1.0.0/
-```
-
-On Windows (PowerShell):
-```powershell
-git clone https://github.com/bwya77/vscode-dark-islands.git islands-dark
-cd islands-dark
-$ext = "$env:USERPROFILE\.vscode\extensions\bwya77.islands-dark-1.0.0"
-New-Item -ItemType Directory -Path $ext -Force
-Copy-Item package.json $ext\
-Copy-Item themes $ext\themes -Recurse
-```
-
-#### Step 2: Install the Custom UI Style extension
-
-The floating panels, rounded corners, glass borders, and animations are powered by the **Custom UI Style** extension.
-
-1. Open **Extensions** in VS Code: (`Cmd+Shift+X` / `Ctrl+Shift+X`)
-2. Search for **Custom UI Style** (by `subframe7536`)
-3. Click **Install**
-
-#### Step 3: Install recommended icon theme
-
-For the best experience with the color-matched icon glow effect, install the **Seti Folder** icon theme:
-
-1. Open **Extensions** in VS Code (`Cmd+Shift+X` / `Ctrl+Shift+X`)
-2. Search for **[Seti Folder](https://marketplace.visualstudio.com/items?itemName=l-igh-t.vscode-theme-seti-folder)** (by `l-igh-t`)
-3. Click **Install**
-4. Set it as your icon theme: **Command Palette** > **Preferences: File Icon Theme** > **Seti Folder**
-
-#### Step 5: Install fonts
-
-This theme uses two fonts:
-
-- **IBM Plex Mono** — used in the editor
-- **FiraCode Nerd Font Mono** — used in the terminal
-- **Bear Sans UI** — used in the sidebar, tabs, command center, and status bar (included in `fonts/` folder)
-
-To install Bear Sans UI:
-1. Open the `fonts/` folder in this repo
-2. Select all `.otf` files and double-click to open in Font Book (macOS) or right-click > Install (Windows)
-
-If you prefer different fonts, update the `editor.fontFamily`, `terminal.integrated.fontFamily`, and `font-family` values in the settings.
-
-#### Step 6: Apply the settings
-
-Copy the contents of `settings.json` from this repo into your VS Code: settings:
-
-1. Open **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`)
-2. Search for **Preferences: Open User Settings (JSON)**
-3. Merge the contents of this repo's `settings.json` into your settings file
-
-> **Note:** If you already have existing settings, merge carefully. The key settings are `workbench.colorTheme`, `custom-ui-style.stylesheet`, and the font/indent preferences.
-
-#### Step 7: Enable Custom UI Style
-
-1. Open **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`)
-2. Run **Custom UI Style: Enable**
-3. VS Code will reload
-
-> **Note:** You may see a "corrupt installation" warning after enabling. This is expected since Custom UI Style injects CSS into VS Code. Click the gear icon on the warning and select **Don't Show Again**.
+> **Note:** The clean debug host intentionally disables other extensions. That means it is ideal for testing the packaged color theme itself. The glass/floating CSS still requires the separate **Custom UI Style** extension when you want to test the full customized UI.
 
 ## What the CSS customizations do
 
@@ -270,37 +171,15 @@ If you previously used the **Custom CSS and JS Loader** extension (`be5invis.vsc
 
 ## Uninstalling
 
-Run the uninstall script to restore your VS Code to its previous state:
+Uninstall Islands Dark through VS Code; no uninstall script is required:
 
-**macOS/Linux:**
-```bash
-# If you still have the repo cloned:
-cd islands-dark
-./uninstall.sh
+1. If Islands Dark was auto-applied or you used **Islands Dark: Apply Theme**, first run **Islands Dark: Restore Previous Theme** from the Command Palette to revert the user setting written by the extension.
+2. Open **Extensions** (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+3. Search for **Islands Dark** in your installed extensions.
+4. Select **Uninstall**.
+5. Choose a different color theme from **Preferences: Color Theme** if VS Code does not switch automatically.
 
-# Or download and run directly:
-curl -fsSL https://raw.githubusercontent.com/bwya77/vscode-dark-islands/main/uninstall.sh | bash
-```
-
-**Windows (PowerShell):**
-```powershell
-# If you still have the repo cloned:
-cd islands-dark
-.\uninstall.ps1
-
-# Or download and run directly:
-irm https://raw.githubusercontent.com/bwya77/vscode-dark-islands/main/uninstall.ps1 | iex
-```
-
-The uninstall script will:
-- Restore your previous settings from the `settings.json.pre-islands-dark` backup
-- Remove the Islands Dark theme extension
-- Unregister the extension from VS Code
-
-After running the script, you'll need to:
-1. Open **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`) and run **Custom UI Style: Disable**
-2. Open **Command Palette** and search **Preferences: Color Theme** to select a new theme
-3. Reload VS Code
+If you only used the extension defaults, uninstalling Islands Dark is enough: VS Code removes those contributed defaults automatically. If you also installed the companion **Custom UI Style** extension and no longer need the glass UI CSS, disable or uninstall it from the same Extensions view.
 
 ## Credits
 

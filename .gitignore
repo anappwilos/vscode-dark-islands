@@ -2,3 +2,9 @@
 *.vsix
 node_modules/
 result/
+# VS Code Extension Development Host state
+.vscode/debug-extensions/
+.vscode/debug-user-data/*
+!.vscode/debug-user-data/User/
+.vscode/debug-user-data/User/*
+!.vscode/debug-user-data/User/settings.json
